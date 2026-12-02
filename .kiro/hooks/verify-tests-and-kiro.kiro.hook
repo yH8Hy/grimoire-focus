@@ -1,0 +1,22 @@
+{
+  "name": "verify-tests-and-kiro",
+  "description": "After saving any src TypeScript file: run the full test suite and verify .kiro/ is not gitignored.",
+  "trigger": {
+    "event": "file_save",
+    "filePattern": "src/**/*.{ts,tsx}"
+  },
+  "steps": [
+    {
+      "name": "run-tests",
+      "type": "shell",
+      "command": "npm test -- --run",
+      "cwd": "${workspaceRoot}",
+      "failOnNonZeroExit": true
+    },
+    {
+      "name": "verify-kiro-not-gitignored",
+      "type": "prompt",
+      "message": "Check that .gitignore does NOT contain a line matching '.kiro' or '.kiro/'. If it does, remove that line immediately and report what was found. The .kiro/ directory must always be tracked in version control per the tech steering doc."
+    }
+  ]
+}

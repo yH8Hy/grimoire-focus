@@ -1,0 +1,67 @@
+# =============================================================================
+# GrimoireFocus — .gitignore
+# Kiroween 2026 Hackathon
+#
+# NOTE: .kiro/ is INTENTIONALLY TRACKED in version control.
+# It contains steering docs, specs, agents, and hooks that are first-class
+# project artifacts for the Kiroween 2026 Costume Contest submission.
+# DO NOT add .kiro or .kiro/ to this file.
+# =============================================================================
+
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+dist-ssr/
+
+# Vite cache
+.vite/
+
+# Local environment files
+*.local
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# OS artifacts
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Editor directories and files
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# TypeScript build info
+*.tsbuildinfo
+
+# Test coverage output
+coverage/
+.nyc_output/
+
+# Vitest UI
+.vitest-ui/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Optional: local override configs (workspace-specific, not committed)
+# vite.config.local.ts
