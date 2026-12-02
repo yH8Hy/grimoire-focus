@@ -197,9 +197,11 @@ export function createCandleRenderer(
         p.y  += p.vy
         p.vy -= 0.015
         p.life++
-        const alpha = 1 - p.life / p.maxLife
+        const alpha = Math.max(0, 1 - p.life / p.maxLife)
+        const radius = Math.max(0, p.size * alpha)
+        if (radius <= 0) continue
         ctx.beginPath()
-        ctx.arc(p.x, p.y, p.size * alpha, 0, Math.PI * 2)
+        ctx.arc(p.x, p.y, radius, 0, Math.PI * 2)
         ctx.fillStyle = `rgba(245,158,11,${alpha.toFixed(2)})`
         ctx.fill()
       }
